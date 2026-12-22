@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Proyección del reajuste anual de los avalúos catastrales de Neiva para 2027. Solo totales, sin datos personales.">
+<title>Avalúos catastrales de Neiva: proyección 2027</title>
+<style>
+:root{color-scheme:light;--plano:#f9f9f9;--sup:#fff;--t1:#191919;--t2:#666;--reja:#e7e7e7;--eje:#c2c2c2;--borde:rgba(11,11,11,.1);--s1:#257de0;--s2:#f47230;--suave:#cce3fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--plano:#0b0b0b;--sup:#191919;--t1:#efefef;--t2:#9c9c9c;--reja:#303030;--eje:#474747;--borde:rgba(255,255,255,.1);--s1:#338ced;--s2:#e76624;--suave:#0e3d7e}}
+:root[data-theme=dark]{color-scheme:dark;--plano:#0b0b0b;--sup:#191919;--t1:#efefef;--t2:#9c9c9c;--reja:#303030;--eje:#474747;--borde:rgba(255,255,255,.1);--s1:#338ced;--s2:#e76624;--suave:#0e3d7e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plano);color:var(--t1);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:1180px;margin:auto;padding:0 20px}
+header{padding-top:28px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:36px 0 4px}h3{font-size:15px;margin:0 0 2px}
+p{margin:0 0 8px}.sub{color:var(--t2);font-size:13.5px}
+.aviso{border:1px solid var(--borde);background:var(--sup);border-radius:8px;padding:10px 14px;margin:16px 0;font-size:13.5px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:var(--sup);border:1px solid var(--eje);border-radius:6px;padding:6px 11px;cursor:pointer}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.filtros{position:sticky;top:0;z-index:5;background:var(--plano);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding:12px 0;border-bottom:1px solid var(--reja)}
+.filtros label{font-size:12.5px;color:var(--t2);display:grid;gap:3px}
+.filtros select{color:var(--t1);max-width:260px}
+.filtros input{width:210px;accent-color:var(--s1)}.filtros output{color:var(--t1);font-weight:650;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tarj{background:var(--sup);border:1px solid var(--borde);border-radius:8px;padding:14px 16px;min-width:0}
+.kpis b{display:block;font-size:26px;line-height:1.2;font-weight:650;margin:2px 0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dos>*{min-width:0}
+.tarj+.tarj.ancho,.ancho{grid-column:1/-1}
+.barras{margin-top:10px;display:grid;gap:2px}
+.fila{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:10px;align-items:center;min-height:26px;border-radius:4px;font-size:13px}
+.fila:hover,.fila:focus-visible{background:color-mix(in srgb,var(--s1) 9%,transparent)}
+.fila>span:first-child{text-align:right;color:var(--t2);overflow-wrap:anywhere;line-height:1.25}
+.pista{display:flex;align-items:center;gap:2px;border-left:1px solid var(--eje);min-height:24px}
+.barra{height:16px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px;transition:width .2s}
+.barra.b2{background:var(--s2)}.barra.medio{border-radius:0}
+.pista em{font-style:normal;margin-left:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ley{display:flex;gap:16px;font-size:13px;color:var(--t2);margin-top:6px}.ley i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--s1)}.ley i.b2{background:var(--s2)}
+.seg{display:inline-flex;margin-top:8px}.seg button{border-radius:0;margin-left:-1px;font-size:13px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+.seg [aria-pressed=true]{background:var(--suave);font-weight:650}
+.tabla{overflow:auto;max-height:520px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--reja);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{position:sticky;top:0;background:var(--sup);color:var(--t2);font-weight:600}th button{border:0;padding:0;background:none;font-weight:600}
+tfoot td{font-weight:650;border-top:1px solid var(--eje)}
+#tip{position:fixed;pointer-events:none;background:var(--t1);color:var(--sup);font-size:12.5px;padding:7px 10px;border-radius:6px;max-width:270px;z-index:9;white-space:pre-line}
+#tip[hidden]{display:none}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+a{color:var(--s1)}footer{padding-top:24px;padding-bottom:36px;color:var(--t2);font-size:13px}
+@media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}.filtros{position:static}.kpis b{font-size:21px}h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.barra{transition:none}}
+@media print{.filtros{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Avalúos catastrales de Neiva: proyección 2027</h1>
+  <p class="sub" id="corte"></p></div>
+  <button id="tema" type="button">Tema oscuro</button>
+</header>
+<main>
+  <div class="aviso"><strong>Es una proyección de trabajo, no una cifra oficial.</strong> El 3 % es un supuesto: el decreto de 2027 no se había encontrado publicado al 22 de diciembre de 2026.</div>
+
+  <div class="filtros">
+    <label>Incremento: <output id="pctv" for="pct"></output><input id="pct" type="range" min="0" max="6" step="0.1" value="3"></label>
+    <label>Zona<select id="zona"></select></label>
+    <label>Sector<select id="sector"></select></label>
+    <label>Destino económico<select id="destino"></select></label>
+    <button id="limpiar" type="button">Restablecer</button>
+  </div>
+
+  <section aria-live="polite" class="kpis" id="kpis"></section>
+  <div class="dos">
+    <div class="tarj"><h3 id="tsector"></h3><p class="sub">Clic en una barra para filtrar</p><div class="barras" id="gsector"></div></div>
+    <div class="tarj"><h3 id="tdestino"></h3><p class="sub">Clic en una barra para filtrar</p><div class="barras" id="gdestino"></div></div>
+    <div class="tarj"><h3>Predios por rango de avalúo 2026</h3><p class="sub">Según los filtros</p><div class="barras" id="grango"></div></div>
+    <div class="tarj"><h3>Avalúo por predio en toda la base</h3><p class="sub" id="top10"></p>
+      <div class="tabla"><table id="tdist"></table></div></div>
+    <div class="tarj ancho"><h3>Detalle por sector y destino</h3><p class="sub">Clic en un encabezado para ordenar. Según los filtros.</p><div class="tabla" tabindex="0" role="region" aria-label="Detalle por sector y destino"><table id="tdet"></table></div></div>
+  </div>
+
+  <h2>¿A qué predios no se les aplica?</h2>
+  <p class="sub">Predios con resolución de conservación en 2026. Esta parte no cambia con los filtros de zona, sector y destino.</p>
+  <div class="seg" role="group" aria-label="Criterio">
+    <button type="button" data-c="norma" aria-pressed="true">Regla del decreto</button><button type="button" data-c="alterno" aria-pressed="false">Sin los que afectan avalúo</button>
+  </div>
+  <p id="criterio" style="margin-top:10px"></p>
+  <section class="kpis" id="kres"></section>
+  <div class="dos">
+    <div class="tarj"><h3>Motivo, según la regla del decreto</h3><p class="sub">Número de predios</p><div class="barras" id="gmotivo"></div>
+      <div class="ley"><span><i></i>Sí se incrementa</span><span><i class="b2"></i>No se incrementa</span></div></div>
+    <div class="tarj"><h3>Tipo de la última resolución</h3><p class="sub">Número de predios, según la regla del decreto</p><div class="barras" id="gtipo"></div>
+      <div class="ley"><span><i></i>Sí se incrementa</span><span><i class="b2"></i>No se incrementa</span></div></div>
+    <div class="tarj ancho"><h3>Tres formas de aplicar el incremento a toda la base</h3><div class="tabla"><table id="tesc"></table></div></div>
+  </div>
+
+  <h2>Cómo leer estas cifras</h2>
+  <div class="tarj">
+    <ul>
+      <li><strong>Regla.</strong> El <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191968" rel="noopener">Decreto 1480 de 2025</a> fijó el 3 % para 2026 y solo exceptúa los predios formados, actualizados o con ajuste automático en el año. Se supone que la regla de 2027 será igual.</li>
+      <li><strong>Avalúo no es tarifa.</strong> El Gobierno nacional reajusta el avalúo. La tarifa por mil la fija el Concejo Municipal.</li>
+      <li><strong>Impuesto predial.</strong> Es lo facturado en 2026 por el mismo porcentaje. No considera cambios de tarifa, exenciones ni límites legales al aumento.</li>
+      <li><strong>Lo que falta.</strong> Los datos no indican qué predios tuvieron ajuste automático del IGAC en 2026.</li>
+      <li><strong>Privacidad.</strong> Solo hay totales. Los grupos con menos de 10 predios se unieron en «Otros (agrupados)».</li>
+      <li><strong>Sectores.</strong> Son los del número predial nacional; no equivalen necesariamente a las comunas.</li>
+    </ul>
+  </div>
+</main>
+<footer id="pie"></footer>
+<div id="tip" hidden></div>
+<script src="datos.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),D=DATOS,C=D.celdas.map(([z,s,d,n,av,pr,r])=>({z,s,d,n,av,pr,r}));
+const nf=new Intl.NumberFormat('es-CO'),dec=(x,k=1)=>x.toLocaleString('es-CO',{minimumFractionDigits:k,maximumFractionDigits:k});
+const pesos=v=>v>=1e12?'$'+dec(v/1e12,2)+' billones':v>=1e6?'$'+dec(v/1e6,v>=1e9?0:1)+' millones':'$'+nf.format(Math.round(v));
+const ent=v=>nf.format(Math.round(v)),por=x=>dec(100*x)+' %';
+const st={p:3,z:'',s:'',d:'',c:'norma',o:'av',asc:false};
+const suma=(l,k)=>l.reduce((a,x)=>a+x[k],0);
+const filtra=(sin='')=>C.filter(x=>(!st.z||x.z===st.z)&&(sin==='s'||!st.s||x.s===st.s)&&(sin==='d'||!st.d||x.d===st.d));
+const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k==='on'?Object.entries(a.on).forEach(([v,f])=>e.addEventListener(v,f)):e.setAttribute(k,a[k]);e.append(...h);return e};
+const tip=$('tip');
+function ayuda(e,texto){const m=(x,y)=>{tip.textContent=texto;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+'px';tip.style.top=(y+18+r.height>innerHeight?y-r.height-10:y+18)+'px'};
+ e.addEventListener('pointermove',v=>m(v.clientX,v.clientY));e.addEventListener('pointerleave',()=>tip.hidden=true);e.addEventListener('focus',()=>{const r=e.getBoundingClientRect();m(r.left+r.width/2,r.bottom-14)});e.addEventListener('blur',()=>tip.hidden=true)}
+function barras(id,filas,clic){const foco=document.activeElement?.dataset?.k,max=Math.max(1,...filas.map(f=>f.v.reduce((a,b)=>a+b,0)));
+ $(id).replaceChildren(...filas.map(f=>{const t=f.v.reduce((a,b)=>a+b,0),p=el('span',{class:'pista'});
+  f.v.forEach((v,i)=>{if(v>0||(!t&&!i))p.append(el('span',{class:'barra'+(i?' b2':'')+(f.v.length>1&&!i&&f.v[1]>0?' medio':''),style:`width:${v/max*66}%`}))});
+  p.append(el('em',{},f.e));
+  const r=el('div',{class:'fila',tabindex:0,'data-k':id+f.k,'aria-label':f.k+': '+f.t.replace(/\n/g,'; ')},el('span',{},f.k),p);
+  ayuda(r,f.k+'\n'+f.t);
+  if(clic){r.style.cursor='pointer';r.setAttribute('role','button');r.setAttribute('aria-pressed',String(f.sel));if(f.sel)r.style.fontWeight=650;r.onclick=()=>{tip.hidden=true;clic(f.k)};r.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();clic(f.k)}}}
+  return r}));
+ if(foco)[...$(id).children].find(x=>x.dataset.k===foco)?.focus({preventScroll:true})}
+const kpi=(t,v,s)=>el('div',{class:'tarj'},el('span',{class:'sub'},t),el('b',{},v),el('span',{class:'sub'},s));
+const agrupa=(l,k)=>{const m=new Map;l.forEach(x=>{const g=m.get(x[k])||{k:x[k],n:0,av:0,pr:0};g.n+=x.n;g.av+=x.av;g.pr+=x.pr;m.set(x[k],g)});return[...m.values()]};
+function tabla(id,cab,filas,pie){const t=$(id);t.replaceChildren(el('thead',{},el('tr',{},...cab.map(c=>typeof c==='string'?el('th',{scope:'col'},c):c))),el('tbody',{},...filas.map(f=>el('tr',{},...f.map(x=>el('td',{},x))))));if(pie)t.append(el('tfoot',{},el('tr',{},...pie.map(x=>el('td',{},x)))))}
+function opciones(id,todos,vals,v){$(id).replaceChildren(el('option',{value:''},todos),...vals.map(x=>el('option',{value:x},x)));$(id).value=v}
+const ZS=['Urbana','Rural','Centros poblados'];
+function pinta(){
+ const q=st.p/100,T=suma(C,'av');
+ const sec=[...new Set(C.filter(x=>!st.z||x.z===st.z).map(x=>x.s))].sort();if(st.s&&!sec.includes(st.s))st.s='';
+ opciones('zona','Todas',ZS,st.z);opciones('sector','Todos',sec,st.s);opciones('destino','Todos',[...new Set(C.map(x=>x.d))].sort(),st.d);
+ $('pctv').textContent=dec(st.p)+' %';$('pct').value=st.p;
+ const F=filtra(),n=suma(F,'n'),av=suma(F,'av'),pr=suma(F,'pr');
+ $('kpis').replaceChildren(kpi('Predios',ent(n),por(n/suma(C,'n'))+' de la base'),kpi('Avalúo 2026',pesos(av),por(av/T)+' del total'),
+  kpi('Avalúo 2027',pesos(av*(1+q)),'+ '+pesos(av*q)),kpi('Predial estimado 2027',pesos(pr*(1+q)),'+ '+pesos(pr*q)+' frente a 2026'));
+ const g=(sin,k,sel,f)=>barras(sin==='s'?'gsector':'gdestino',agrupa(filtra(sin),k).sort((a,b)=>b.av-a.av).map(x=>({k:x.k,v:[x.av*q],sel:sel===x.k,e:pesos(x.av*q),t:`Predios: ${ent(x.n)}\nAvalúo 2026: ${pesos(x.av)}\nAvalúo 2027: ${pesos(x.av*(1+q))}\nIncremento: ${pesos(x.av*q)}`})),f);
+ $('tsector').textContent='Incremento del avalúo por sector';$('tdestino').textContent='Incremento del avalúo por destino';
+ g('s','s',st.s,k=>{st.s=st.s===k?'':k;pinta()});g('d','d',st.d,k=>{st.d=st.d===k?'':k;pinta()});
+ barras('grango',D.rangos.map((r,i)=>{const v=F.reduce((a,x)=>a+x.r[i],0);return{k:r,v:[v],e:ent(v),t:`Predios: ${ent(v)}\n${por(n?v/n:0)} de la selección`}}));
+ tabla('tdist',['Medida','2026','2027'],D.distribucion.map(([k,v])=>[k,'$'+ent(v),'$'+ent(v*(1+q))]));
+ $('top10').textContent=`El 10 % de los predios con mayor avalúo reúne el ${dec(100*D.top10)} % del avalúo total`;
+ const cols=[['s','Sector y destino'],['n','Predios'],['av','Avalúo 2026'],['av2','Avalúo 2027'],['inc','Incremento'],['pr','Predial 2026'],['pr2','Predial 2027']];
+ const base=st.o==='av2'||st.o==='inc'?'av':st.o==='pr2'?'pr':st.o;
+ const L=[...F].sort((a,b)=>(base==='s'?(a.s+a.d).localeCompare(b.s+b.d):a[base]-b[base])*(st.asc?1:-1));
+ tabla('tdet',cols.map(([k,t])=>el('th',{scope:'col','aria-sort':st.o===k?(st.asc?'ascending':'descending'):'none'},el('button',{type:'button',on:{click:()=>{st.asc=st.o===k?!st.asc:k==='s';st.o=k;pinta();document.querySelectorAll('#tdet th button')[cols.findIndex(c=>c[0]===k)].focus()}}},t+(st.o===k?(st.asc?' ▲':' ▼'):'')))),
+  L.map(x=>[x.s+' · '+x.d,ent(x.n),...[x.av,x.av*(1+q),x.av*q,x.pr,x.pr*(1+q)].map(v=>'$'+ent(v))]),['Total',ent(n),...[av,av*(1+q),av*q,pr,pr*(1+q)].map(v=>'$'+ent(v))]);
+ // resoluciones
+ const R=D.resoluciones,si=st.c==='norma'?R.si:R.altSi,E=D.escenarios,X=E[st.c];
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===st.c)));
+ $('criterio').textContent=st.c==='norma'?'Se incrementan todos los predios vigentes, aunque una resolución haya cambiado su avalúo en 2026. No se incrementan los cancelados ni los que ya tienen avalúo con vigencia 2027 o posterior.':'Además de los anteriores, deja por fuera los predios cuyo avalúo cambió por una resolución de 2026. El decreto de 2026 no contempla esa excepción.';
+ $('kres').replaceChildren(kpi('Predios con resolución',ent(R.n),'en 2026'),kpi('Sí se incrementan',ent(si),por(si/R.n)),kpi('No se incrementan',ent(R.n-si),por(1-si/R.n)),
+  kpi('Incremento que no se aplicaría',pesos((E.general.av-X.av)*q),'en toda la base, frente al incremento general'));
+ barras('gmotivo',R.motivos.map(([m,i,v])=>({k:m,v:i==='SI'?[v]:[0,v],e:ent(v),t:`${ent(v)} predios\n${i==='SI'?'Sí':'No'} se incrementa`})));
+ barras('gtipo',R.tipos.map(([t,a,b])=>({k:t,v:[a,b],e:ent(a+b),t:`Sí: ${ent(a)}\nNo: ${ent(b)}`})));
+ tabla('tesc',['Forma','Predios que se incrementan','Incremento del avalúo','Aumento estimado del predial'],[['A todos los predios','general'],['Con la regla del decreto','norma'],['Sin los que afectan avalúo','alterno']].map(([t,k])=>[t,ent(E[k].n),'$'+ent(E[k].av*q),'$'+ent(E[k].pred*q)]));
+}
+$('pct').oninput=e=>{st.p=+e.target.value;pinta()};
+$('zona').onchange=e=>{st.z=e.target.value;pinta()};$('sector').onchange=e=>{st.s=e.target.value;pinta()};$('destino').onchange=e=>{st.d=e.target.value;pinta()};
+$('limpiar').onclick=()=>{Object.assign(st,{p:3,z:'',s:'',d:''});pinta()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.c=b.dataset.c;pinta()});
+const osc=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const rot=()=>$('tema').textContent=osc()?'Tema claro':'Tema oscuro';
+$('tema').onclick=()=>{document.documentElement.dataset.theme=osc()?'light':'dark';rot()};
+rot();$('corte').textContent=`${ent(suma(C,'n'))} predios de la base catastral, corte ${D.corte}`;
+$('pie').textContent=`Datos agregados de la base catastral (${D.corte}) y del listado de tarifas. Generado el ${D.generado}. En las cifras, un billón es un millón de millones.`;
+pinta();
+})();
+</script>
+</body>
+</html>
