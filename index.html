@@ -38,8 +38,6 @@ button,select{background:var(--sup);border:1px solid var(--eje);border-radius:6p
 .barra.b2{background:var(--s2)}.barra.medio{border-radius:0}
 .pista em{font-style:normal;margin-left:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ley{display:flex;gap:16px;font-size:13px;color:var(--t2);margin-top:6px}.ley i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--s1)}.ley i.b2{background:var(--s2)}
-.seg{display:inline-flex;margin-top:8px}.seg button{border-radius:0;margin-left:-1px;font-size:13px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
-.seg [aria-pressed=true]{background:var(--suave);font-weight:650}
 .tabla{overflow:auto;max-height:520px;margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--reja);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -76,35 +74,30 @@ a{color:var(--s1)}footer{padding-top:24px;padding-bottom:36px;color:var(--t2);fo
   <div class="dos">
     <div class="tarj"><h3 id="tsector"></h3><p class="sub">Clic en una barra para filtrar</p><div class="barras" id="gsector"></div></div>
     <div class="tarj"><h3 id="tdestino"></h3><p class="sub">Clic en una barra para filtrar</p><div class="barras" id="gdestino"></div></div>
-    <div class="tarj"><h3>Predios por rango de avalúo 2026</h3><p class="sub">Según los filtros</p><div class="barras" id="grango"></div></div>
-    <div class="tarj"><h3>Avalúo por predio en toda la base</h3><p class="sub" id="top10"></p>
+    <div class="tarj"><h3>Predios que se incrementan, por rango de avalúo 2026</h3><p class="sub">Según los filtros</p><div class="barras" id="grango"></div></div>
+    <div class="tarj"><h3>Avalúo por predio, si se incrementa</h3><p class="sub" id="top10"></p>
       <div class="tabla"><table id="tdist"></table></div></div>
     <div class="tarj ancho"><h3>Detalle por sector y destino</h3><p class="sub">Clic en un encabezado para ordenar. Según los filtros.</p><div class="tabla" tabindex="0" role="region" aria-label="Detalle por sector y destino"><table id="tdet"></table></div></div>
   </div>
 
-  <h2>¿A qué predios no se les aplica?</h2>
-  <p class="sub">Predios con resolución de conservación en 2026. Esta parte no cambia con los filtros de zona, sector y destino.</p>
-  <div class="seg" role="group" aria-label="Criterio">
-    <button type="button" data-c="norma" aria-pressed="true">Regla del decreto</button><button type="button" data-c="alterno" aria-pressed="false">Sin los que afectan avalúo</button>
-  </div>
-  <p id="criterio" style="margin-top:10px"></p>
-  <section class="kpis" id="kres"></section>
-  <div class="dos">
-    <div class="tarj"><h3>Motivo, según la regla del decreto</h3><p class="sub">Número de predios</p><div class="barras" id="gmotivo"></div>
+  <h2>¿Por qué sí o por qué no?</h2>
+  <p class="sub">Esta parte no cambia con los filtros de zona, sector y destino.</p>
+  <div class="dos" style="margin-top:12px">
+    <div class="tarj"><h3>Motivo, en toda la base</h3><div class="tabla"><table id="tmot"></table></div></div>
+    <div class="tarj"><h3 id="ttipo"></h3><p class="sub">Número de predios, por tipo de la última resolución</p><div class="barras" id="gtipo"></div>
       <div class="ley"><span><i></i>Sí se incrementa</span><span><i class="b2"></i>No se incrementa</span></div></div>
-    <div class="tarj"><h3>Tipo de la última resolución</h3><p class="sub">Número de predios, según la regla del decreto</p><div class="barras" id="gtipo"></div>
-      <div class="ley"><span><i></i>Sí se incrementa</span><span><i class="b2"></i>No se incrementa</span></div></div>
-    <div class="tarj ancho"><h3>Tres formas de aplicar el incremento a toda la base</h3><div class="tabla"><table id="tesc"></table></div></div>
+    <div class="tarj ancho"><h3>Comparación de reglas en toda la base</h3><div class="tabla"><table id="tesc"></table></div></div>
   </div>
 
   <h2>Cómo leer estas cifras</h2>
   <div class="tarj">
     <ul>
-      <li><strong>Regla.</strong> El <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191968" rel="noopener">Decreto 1480 de 2025</a> fijó el 3 % para 2026 y solo exceptúa los predios formados, actualizados o con ajuste automático en el año. Se supone que la regla de 2027 será igual.</li>
+      <li><strong>Regla aplicada.</strong> Se incrementan todos los predios vigentes, aunque una resolución haya cambiado su avalúo en 2026. No se incrementan los cancelados ni los que ya tienen avalúo con vigencia 2027 o posterior.</li>
+      <li><strong>Referencia normativa.</strong> El <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=191968" rel="noopener">Decreto 1480 de 2025</a> fijó el 3 % para 2026 y solo exceptúa los predios formados, actualizados o con ajuste automático en el año. No menciona las mutaciones. Se supone que la regla de 2027 será igual.</li>
       <li><strong>Avalúo no es tarifa.</strong> El Gobierno nacional reajusta el avalúo. La tarifa por mil la fija el Concejo Municipal.</li>
       <li><strong>Impuesto predial.</strong> Es lo facturado en 2026 por el mismo porcentaje. No considera cambios de tarifa, exenciones ni límites legales al aumento.</li>
       <li><strong>Lo que falta.</strong> Los datos no indican qué predios tuvieron ajuste automático del IGAC en 2026.</li>
-      <li><strong>Privacidad.</strong> Solo hay totales. Los grupos con menos de 10 predios se unieron en «Otros (agrupados)».</li>
+      <li><strong>Privacidad.</strong> Solo hay totales. Los grupos con menos de 10 predios se unieron en «Otros (agrupados)», y por sector y destino solo se publica cuántos predios no se incrementan.</li>
       <li><strong>Sectores.</strong> Son los del número predial nacional; no equivalen necesariamente a las comunas.</li>
     </ul>
   </div>
@@ -114,11 +107,11 @@ a{color:var(--s1)}footer{padding-top:24px;padding-bottom:36px;color:var(--t2);fo
 <script src="datos.js"></script>
 <script>
 (()=>{
-const $=i=>document.getElementById(i),D=DATOS,C=D.celdas.map(([z,s,d,n,av,pr,r])=>({z,s,d,n,av,pr,r}));
+const $=i=>document.getElementById(i),D=DATOS,C=D.celdas.map(([z,s,d,n,si,av,pr,r])=>({z,s,d,n,si,no:n-si,av,pr,r}));
 const nf=new Intl.NumberFormat('es-CO'),dec=(x,k=1)=>x.toLocaleString('es-CO',{minimumFractionDigits:k,maximumFractionDigits:k});
 const pesos=v=>v>=1e12?'$'+dec(v/1e12,2)+' billones':v>=1e6?'$'+dec(v/1e6,v>=1e9?0:1)+' millones':'$'+nf.format(Math.round(v));
 const ent=v=>nf.format(Math.round(v)),por=x=>dec(100*x)+' %';
-const st={p:3,z:'',s:'',d:'',c:'norma',o:'av',asc:false};
+const st={p:3,z:'',s:'',d:'',o:'av',asc:false};
 const suma=(l,k)=>l.reduce((a,x)=>a+x[k],0);
 const filtra=(sin='')=>C.filter(x=>(!st.z||x.z===st.z)&&(sin==='s'||!st.s||x.s===st.s)&&(sin==='d'||!st.d||x.d===st.d));
 const el=(t,a={},...h)=>{const e=document.createElement(t);for(const k in a)k==='on'?Object.entries(a.on).forEach(([v,f])=>e.addEventListener(v,f)):e.setAttribute(k,a[k]);e.append(...h);return e};
@@ -135,43 +128,38 @@ function barras(id,filas,clic){const foco=document.activeElement?.dataset?.k,max
   return r}));
  if(foco)[...$(id).children].find(x=>x.dataset.k===foco)?.focus({preventScroll:true})}
 const kpi=(t,v,s)=>el('div',{class:'tarj'},el('span',{class:'sub'},t),el('b',{},v),el('span',{class:'sub'},s));
-const agrupa=(l,k)=>{const m=new Map;l.forEach(x=>{const g=m.get(x[k])||{k:x[k],n:0,av:0,pr:0};g.n+=x.n;g.av+=x.av;g.pr+=x.pr;m.set(x[k],g)});return[...m.values()]};
+const agrupa=(l,k)=>{const m=new Map;l.forEach(x=>{const g=m.get(x[k])||{k:x[k],n:0,si:0,no:0,av:0,pr:0};g.n+=x.n;g.si+=x.si;g.no+=x.no;g.av+=x.av;g.pr+=x.pr;m.set(x[k],g)});return[...m.values()]};
 function tabla(id,cab,filas,pie){const t=$(id);t.replaceChildren(el('thead',{},el('tr',{},...cab.map(c=>typeof c==='string'?el('th',{scope:'col'},c):c))),el('tbody',{},...filas.map(f=>el('tr',{},...f.map(x=>el('td',{},x))))));if(pie)t.append(el('tfoot',{},el('tr',{},...pie.map(x=>el('td',{},x)))))}
 function opciones(id,todos,vals,v){$(id).replaceChildren(el('option',{value:''},todos),...vals.map(x=>el('option',{value:x},x)));$(id).value=v}
 const ZS=['Urbana','Rural','Centros poblados'];
 function pinta(){
- const q=st.p/100,T=suma(C,'av');
+ const q=st.p/100;
  const sec=[...new Set(C.filter(x=>!st.z||x.z===st.z).map(x=>x.s))].sort();if(st.s&&!sec.includes(st.s))st.s='';
  opciones('zona','Todas',ZS,st.z);opciones('sector','Todos',sec,st.s);opciones('destino','Todos',[...new Set(C.map(x=>x.d))].sort(),st.d);
  $('pctv').textContent=dec(st.p)+' %';$('pct').value=st.p;
- const F=filtra(),n=suma(F,'n'),av=suma(F,'av'),pr=suma(F,'pr');
- $('kpis').replaceChildren(kpi('Predios',ent(n),por(n/suma(C,'n'))+' de la base'),kpi('Avalúo 2026',pesos(av),por(av/T)+' del total'),
-  kpi('Avalúo 2027',pesos(av*(1+q)),'+ '+pesos(av*q)),kpi('Predial estimado 2027',pesos(pr*(1+q)),'+ '+pesos(pr*q)+' frente a 2026'));
- const g=(sin,k,sel,f)=>barras(sin==='s'?'gsector':'gdestino',agrupa(filtra(sin),k).sort((a,b)=>b.av-a.av).map(x=>({k:x.k,v:[x.av*q],sel:sel===x.k,e:pesos(x.av*q),t:`Predios: ${ent(x.n)}\nAvalúo 2026: ${pesos(x.av)}\nAvalúo 2027: ${pesos(x.av*(1+q))}\nIncremento: ${pesos(x.av*q)}`})),f);
+ const F=filtra(),n=suma(F,'n'),si=suma(F,'si'),no=n-si,av=suma(F,'av'),pr=suma(F,'pr');
+ $('kpis').replaceChildren(kpi('Predios',ent(n),por(n/suma(C,'n'))+' de la base'),kpi('Sí se incrementan',ent(si),dec(100*si/n,2)+' %'),kpi('No se incrementan',ent(no),dec(100*no/n,2)+' %'),
+  kpi('Incremento del avalúo',pesos(av*q),'Predial estimado: + '+pesos(pr*q)));
+ const g=(sin,k,sel,f)=>barras(sin==='s'?'gsector':'gdestino',agrupa(filtra(sin),k).sort((a,b)=>b.av-a.av).map(x=>({k:x.k,v:[x.av*q],sel:sel===x.k,e:pesos(x.av*q),t:`Sí se incrementan: ${ent(x.si)}\nNo se incrementan: ${ent(x.no)}\nAvalúo que se incrementa: ${pesos(x.av)}\nQuedaría en: ${pesos(x.av*(1+q))}\nIncremento: ${pesos(x.av*q)}`})),f);
  $('tsector').textContent='Incremento del avalúo por sector';$('tdestino').textContent='Incremento del avalúo por destino';
  g('s','s',st.s,k=>{st.s=st.s===k?'':k;pinta()});g('d','d',st.d,k=>{st.d=st.d===k?'':k;pinta()});
- barras('grango',D.rangos.map((r,i)=>{const v=F.reduce((a,x)=>a+x.r[i],0);return{k:r,v:[v],e:ent(v),t:`Predios: ${ent(v)}\n${por(n?v/n:0)} de la selección`}}));
+ barras('grango',D.rangos.map((r,i)=>{const v=F.reduce((a,x)=>a+x.r[i],0);return{k:r,v:[v],e:ent(v),t:`Predios: ${ent(v)}\n${por(si?v/si:0)} de los que se incrementan`}}));
  tabla('tdist',['Medida','2026','2027'],D.distribucion.map(([k,v])=>[k,'$'+ent(v),'$'+ent(v*(1+q))]));
  $('top10').textContent=`El 10 % de los predios con mayor avalúo reúne el ${dec(100*D.top10)} % del avalúo total`;
- const cols=[['s','Sector y destino'],['n','Predios'],['av','Avalúo 2026'],['av2','Avalúo 2027'],['inc','Incremento'],['pr','Predial 2026'],['pr2','Predial 2027']];
+ const cols=[['s','Sector y destino'],['n','Predios'],['si','Sí'],['no','No'],['av','Avalúo que se incrementa'],['av2','Avalúo 2027'],['inc','Incremento'],['pr2','Aumento del predial']];
  const base=st.o==='av2'||st.o==='inc'?'av':st.o==='pr2'?'pr':st.o;
  const L=[...F].sort((a,b)=>(base==='s'?(a.s+a.d).localeCompare(b.s+b.d):a[base]-b[base])*(st.asc?1:-1));
  tabla('tdet',cols.map(([k,t])=>el('th',{scope:'col','aria-sort':st.o===k?(st.asc?'ascending':'descending'):'none'},el('button',{type:'button',on:{click:()=>{st.asc=st.o===k?!st.asc:k==='s';st.o=k;pinta();document.querySelectorAll('#tdet th button')[cols.findIndex(c=>c[0]===k)].focus()}}},t+(st.o===k?(st.asc?' ▲':' ▼'):'')))),
-  L.map(x=>[x.s+' · '+x.d,ent(x.n),...[x.av,x.av*(1+q),x.av*q,x.pr,x.pr*(1+q)].map(v=>'$'+ent(v))]),['Total',ent(n),...[av,av*(1+q),av*q,pr,pr*(1+q)].map(v=>'$'+ent(v))]);
- // resoluciones
- const R=D.resoluciones,si=st.c==='norma'?R.si:R.altSi,E=D.escenarios,X=E[st.c];
- document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===st.c)));
- $('criterio').textContent=st.c==='norma'?'Se incrementan todos los predios vigentes, aunque una resolución haya cambiado su avalúo en 2026. No se incrementan los cancelados ni los que ya tienen avalúo con vigencia 2027 o posterior.':'Además de los anteriores, deja por fuera los predios cuyo avalúo cambió por una resolución de 2026. El decreto de 2026 no contempla esa excepción.';
- $('kres').replaceChildren(kpi('Predios con resolución',ent(R.n),'en 2026'),kpi('Sí se incrementan',ent(si),por(si/R.n)),kpi('No se incrementan',ent(R.n-si),por(1-si/R.n)),
-  kpi('Incremento que no se aplicaría',pesos((E.general.av-X.av)*q),'en toda la base, frente al incremento general'));
- barras('gmotivo',R.motivos.map(([m,i,v])=>({k:m,v:i==='SI'?[v]:[0,v],e:ent(v),t:`${ent(v)} predios\n${i==='SI'?'Sí':'No'} se incrementa`})));
+  L.map(x=>[x.s+' · '+x.d,ent(x.n),ent(x.si),ent(x.no),...[x.av,x.av*(1+q),x.av*q,x.pr*q].map(v=>'$'+ent(v))]),['Total',ent(n),ent(si),ent(no),...[av,av*(1+q),av*q,pr*q].map(v=>'$'+ent(v))]);
+ const R=D.resoluciones,E=D.escenarios,G=E.general;
+ tabla('tmot',['Motivo','¿Se incrementa?','Predios'],D.motivos.map(([m,i,v])=>[m,i==='SI'?'Sí':'No',ent(v)]),['Total','',ent(suma(C,'n'))]);
+ $('ttipo').textContent=`Los ${ent(R.n)} predios con resolución en 2026`;
  barras('gtipo',R.tipos.map(([t,a,b])=>({k:t,v:[a,b],e:ent(a+b),t:`Sí: ${ent(a)}\nNo: ${ent(b)}`})));
- tabla('tesc',['Forma','Predios que se incrementan','Incremento del avalúo','Aumento estimado del predial'],[['A todos los predios','general'],['Con la regla del decreto','norma'],['Sin los que afectan avalúo','alterno']].map(([t,k])=>[t,ent(E[k].n),'$'+ent(E[k].av*q),'$'+ent(E[k].pred*q)]));
+ tabla('tesc',['Regla','Predios que se incrementan','Avalúo total 2026','Avalúo total 2027','Incremento','Aumento del predial'],[['Aplicada: Decreto 1480 de 2025','regla'],['Incremento general a todos','general'],['Sin los que tuvieron avalúo afectado','alterno']].map(([t,k])=>[t,ent(E[k].n),'$'+ent(G.av),'$'+ent(G.av+E[k].av*q),'$'+ent(E[k].av*q),'$'+ent(E[k].pred*q)]));
 }
 $('pct').oninput=e=>{st.p=+e.target.value;pinta()};
 $('zona').onchange=e=>{st.z=e.target.value;pinta()};$('sector').onchange=e=>{st.s=e.target.value;pinta()};$('destino').onchange=e=>{st.d=e.target.value;pinta()};
 $('limpiar').onclick=()=>{Object.assign(st,{p:3,z:'',s:'',d:''});pinta()};
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.c=b.dataset.c;pinta()});
 const osc=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
 const rot=()=>$('tema').textContent=osc()?'Tema claro':'Tema oscuro';
 $('tema').onclick=()=>{document.documentElement.dataset.theme=osc()?'light':'dark';rot()};
