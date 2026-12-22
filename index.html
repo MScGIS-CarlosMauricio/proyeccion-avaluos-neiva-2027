@@ -302,7 +302,7 @@ $('ver').onclick=()=>map.getView().animate({center:ol.proj.fromLonLat([-75.2895,
 window.mapaFiltra=x=>{if(x.z===F.z&&x.s===F.s&&x.d===F.d)return;const mover=x.z!==F.z||x.s!==F.s;F.z=x.z;F.s=x.s;F.d=x.d;ter.changed();rec.changed();if(ft.getFeatures().length)cuenta();
  if(!mover)return;const b=ol.extent.createEmpty();sec.getFeatures().forEach(f=>{if((!F.z||f.get('z')===F.z)&&(!F.s||f.get('s')===F.s))ol.extent.extend(b,f.getGeometry().getExtent())});
  map.getView().fit(F.z||F.s?(ol.extent.isEmpty(b)?inicial:b):inicial,{padding:[20,20,20,20]})};
-capaR();mapaRecaudo();
+capaR();mapaRecaudo();new ResizeObserver(()=>map.updateSize()).observe($('mapa'));
 })();
 </script>
 </body>
