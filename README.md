@@ -5,5 +5,6 @@ Tablero interactivo con la proyección del reajuste anual de los avalúos catast
 **Ver el tablero:** https://mscgis-carlosmauricio.github.io/proyeccion-avaluos-neiva-2027/
 
 - Es una proyección de trabajo, no una cifra oficial. El porcentaje de 2027 es un supuesto.
-- Solo contiene totales: no hay nombres, documentos, direcciones ni números prediales. Los grupos con menos de 10 predios están unidos.
-- `index.html` es la página y `datos.js` los totales. No usa servicios externos.
+- Las cifras son solo totales, sin nombres ni documentos, y el mapa no muestra avalúos por predio. Los grupos con menos de 10 predios están unidos.
+- `index.html` es la página, `datos.js` los totales y `capas.js` las veredas y el perímetro urbano simplificados.
+- El mapa consulta los terrenos en el [Geoportal catastral de Neiva](https://visor-catastral-neiva.vercel.app/). Fondos: OpenStreetMap y Esri. Usa OpenLayers (`ol.js`, licencia BSD).
